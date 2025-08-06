@@ -1,0 +1,48 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        input[type=text] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        input[type=password] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+    </style>
+    {% include 'Doctor/link1.html' %}
+</head>
+
+<body>
+    {% include 'Doctor/header.html' %}
+    <div style="padding-left:600px;width:60%; font-size: larger;">
+        <header style="color: brown;">Select Patient</header>
+        {% block content%}
+        <select onchange="location = this.value;" class="form-control">
+            <option>---Select---</option>
+            {% for list in PatientDDL %}
+            <b style="color: forestgreen">
+                <option value="{% url 'PatientViewCaseInfo' list.id %}">
+                    {{list.PatientName}}
+            </b>
+            </option>
+
+            {% endfor %}
+        </select>
+
+        {% endblock content%}
+    </div>
+
+    {% include 'Doctor/footer.html' %}
+</body>
+
+</html>

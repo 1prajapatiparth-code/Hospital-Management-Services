@@ -1,0 +1,60 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        input[type=text] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 5px;
+        }
+
+        input[type=email] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 5px;
+        }
+    </style>
+    {% include 'link1.html' %}
+</head>
+
+<body>
+    {% include 'header.html' %}
+    <div align="center">
+        <header style="color: brown;"></header>
+
+        <header style="color:blue">Forgot Password Form</header>
+        {% block content %}
+
+        <form action="forgotpassword" method="POST">
+            <br>
+            {% csrf_token %}
+            <input type="radio" required name="Emp" value="Emp">Hospital Employee
+            <input type="radio" required name="Emp" value="Patient">Patient
+            <input type="radio" required name="Emp" value="Doctor">Doctor
+
+            <div class="field">
+                <span class="fa fa-user"></span>
+                <input type="text" required name="Username" placeholder="Username" value="{{ Username }}">
+            </div>
+            <div class="field space">
+                <span class="fa fa-user"></span>
+                <input type="email" required name="Emailid" placeholder="Emailid" value="{{ Emailid }}">
+            </div>
+            <div class="field space">
+                <input type="submit" value="SUBMIT" style="background-color: blue;
+                box-shadow: none; width: 300px; border-radius: 5px; height: 40px; color: burlywood;">
+            </div>
+        </form>
+
+        {% endblock content %}
+        {% include 'footer.html' %}
+</body>
+
+</html>

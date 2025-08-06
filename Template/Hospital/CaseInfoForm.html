@@ -1,0 +1,40 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include 'Hospital/link1.html' %}
+</head>
+
+<body>
+  {% include 'Hospital/header.html' %}
+
+  {% block content %}
+  <div style="width: 60%; padding-left:40%;">
+    <form method="POST" action="" autocomplete="off"> {% csrf_token %}
+      {% csrf_token %}
+      {{form.CaseNo | as_crispy_field}}
+      <br />
+
+
+      {{form.PatientName | as_crispy_field}}
+      <br />
+      {{form.HospitalName | as_crispy_field}}
+      <br />
+      {{form.DiseasesDecription | as_crispy_field}}
+      <br />
+      {{form.DoctorName | as_crispy_field}}
+      <br />
+      {{form.Prescription | as_crispy_field}}
+      <br />
+      {{form.Description | as_crispy_field}}
+      <br />
+
+      <button type="submit" class="w3-button w3-white w3-border w3-border-red w3-round-large">Submit</button>
+    </form>
+    {% endblock content %}
+    {% include 'footer.html' %}
+</body>
+
+</html>

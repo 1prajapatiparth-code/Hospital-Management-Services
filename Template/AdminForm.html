@@ -1,0 +1,29 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% include 'link1.html' %}
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    {% block content %}
+    <form style="width: 60%; padding-left:40%;" aria-required="true">
+        {% csrf_token %}
+        {{form.UserName | as_crispy_field}}
+
+        </br />
+        {% csrf_token %}
+        {{form.Password | as_crispy_field}}
+        </br />
+        <button type="submit" class="w3-button w3-white w3-border w3-border-red w3-round-large">Submit</button>
+    </form>
+    </div>
+    {% endblock content %}
+    {% include 'footer.html' %}
+</body>
+
+</html>

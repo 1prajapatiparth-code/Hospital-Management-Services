@@ -1,0 +1,45 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        input[type=date] {
+            width: 25%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 5px;
+        }
+    </style>
+    {% include 'Patient/link1.html' %}
+</head>
+
+<body>
+    {% include 'Patient/header.html' %}
+    <div align="center">
+        <header style="color: brown;">Date wise Report</header>
+        <br />
+        <header>Report Date</header>
+        {% block content %}
+
+        <form action="CaseInfoView" method="POST">
+            {% csrf_token %}
+            <div class="field">
+                <span class="fa fa-user"></span>
+                <input type="date" required name="ReportDate" placeholder="Enter Date" width="400px">
+            </div>
+            <br />
+
+            <div class="field space">
+                <input type="submit" value="SUBMIT" style="background-color: blue;
+                box-shadow: none; width: 300px; border-radius: 5px; height: 40px; color: burlywood;">
+            </div>
+        </form>
+
+        {% endblock content %}
+        {% include 'footer.html' %}
+</body>
+
+</html>

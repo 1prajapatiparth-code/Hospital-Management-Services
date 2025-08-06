@@ -1,0 +1,57 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        input[type=text] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        input[type=password] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+    </style>
+    {% include 'Admin/link1.html' %}
+</head>
+
+<body>
+    {% include 'Admin/header.html' %}
+    <div align="center">
+        <header style="color: brown;">Reprot List</header>
+        {% block content%}
+        <table class="table  table-borderless">
+            <thead class="border-bottom font-weight-bold">
+                <tr>
+                    <th> Id</th>
+                    <th> Report Type </th>
+
+                    <th><a href="{% url 'ReprotTypeTrans' %}" class="btn btn-outline-success"><i
+                                class="fas fa-plus"></i>Add New</a></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for list in ReportTypeList %}
+                <td>{{list.id}}</td>
+                <td>{{list.ReportType}}</td>
+                <td></td>
+
+
+                </Tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endblock content%}
+    </div>
+
+    {% include 'Admin/footer.html' %}
+</body>
+
+</html>

@@ -1,0 +1,3 @@
+str="BANSARI"
+x=str.count("BANSARI")
+print(x)

@@ -1,0 +1,78 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        input[type=text] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        input[type=password] {
+            width: 50%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+    </style>
+    {% include 'Patient/link1.html' %}
+</head>
+
+<body>
+    {% include 'Patient/header.html' %}
+    <div align="center">
+        <header style="color: brown;">Case Info</header>
+        {% block content%}
+        <table class="table  table-borderless">
+            <thead class="border-bottom font-weight-bold">
+                <tr>
+                    <th>Case Id</th>
+                    <th>Case No</th>
+                    <th>DiseasesDecription</th>
+                    <th>Prescription</th>
+                    <th>Special Notes</th>
+
+                    <th>Patient Name</th>
+
+
+
+                    <!-- /                    <th><a href="{% url 'CaseInfoTrans' %}" class="btn btn-outline-success"><i -->
+                    <!-- class="fas fa-plus"></i>Add New</a></th> -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for list in CaseInfoView %}
+                <td>{{list.id}}</td>
+                <td>{{list.CaseNo}}</td>
+                <td>{{list.DiseasesDecription}}</td>
+                <td>{{list.Prescription}}</td>
+                <td>{{list.Description}}</td>
+
+                <td>{{ request.session.Name }}</td>
+
+
+
+
+
+
+                <!-- <form action="" Method="post" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn">
+                                            <i class="far fa-trash-alt fa-lg text-danger float-right"></i>
+                                    </form> -->
+                </Td>
+                </Tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endblock content%}
+    </div>
+
+    {% include 'Patient/footer.html' %}
+</body>
+
+</html>

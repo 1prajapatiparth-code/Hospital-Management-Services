@@ -1,0 +1,34 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include 'link1.html' %}
+</head>
+
+<body>
+  {% include 'header.html' %}
+
+  {% block content %}
+
+  <form style="width: 60%; padding-left:40%;">
+    {% csrf_token %}
+    {{form.Prescription | as_crispy_field}}
+    <br />
+    {% csrf_token %}
+    {{form.Description | as_crispy_field}}
+    <br />
+    {% csrf_token %}
+    {{form.DoctorId | as_crispy_field}}
+    <br />
+    {% csrf_token %}
+    {{form.CaseId | as_crispy_field}}
+    <br />
+    <button type="submit" class="w3-button w3-white w3-border w3-border-red w3-round-large">Submit</button>
+  </form>
+  {% endblock content %}
+  {% include 'footer.html' %}
+</body>
+
+</html>

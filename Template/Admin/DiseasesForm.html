@@ -1,0 +1,31 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% include 'Admin/link1.html' %}
+</head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+
+<body>
+    {% include 'Admin/header.html' %}
+
+    {% block content %}
+    <div style="width: 60%; padding-left:40%;">
+        <form method="POST" action="" autocomplete="off"> {% csrf_token %}
+            {{form.DiseaseName | as_crispy_field }}
+            <br />
+            <input type="submit" value="SUBMIT" style="background-color: blue;
+            box-shadow: none; width: 300px; border-radius: 5px; height: 40px; color: burlywood;">
+        </form>
+    </div>
+    {% endblock content %}
+    {% include 'Admin/footer.html' %}
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include 'LabEmployee/link1.html' %}
+</head>
+
+<body>
+  {% include 'LabEmployee/header.html' %}
+
+  {% block content %}
+  <div style="width: 60%; padding-left:40%;">
+    <form method="POST" action="" autocomplete="off" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {{form.PatientName | as_crispy_field}}
+      {{form.ReportType | as_crispy_field}}
+      {{form.ReportDescription | as_crispy_field}}
+      {{form.ReprotFile | as_crispy_field}}
+      {{form.LabName | as_crispy_field}}
+      {{form.DoctorName | as_crispy_field}}
+      {{form.Remarks | as_crispy_field}}
+
+
+      <br />
+      <input type="submit" name="submit" value="submit"
+        class="w3-button w3-white w3-border w3-border-red w3-round-large">
+    </form>
+  </div>
+  {% endblock content %}
+  {% include 'LabEmployee/footer.html' %}
+
+</body>
+
+</html>
